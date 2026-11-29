@@ -30,27 +30,34 @@ public class EventTestingCatchAllLogger
 
         _logger.Information("Initialized {NamespaceLastPart} v0.01", namespaceLastPart);
         
-        ha.Events.Where(e => e.EventType == "zha_event").Subscribe(async e => await HandleZigbeeEvent(e));
-        
-        // Zigbee events = zha_event
-        ha.Events.Where(e => e.EventType == "zha_event").Subscribe(async e => await HandleZigbeeEvent(e));
+        // Zigbee motion sensor event - Filtering for motion is in the method
+        // ha.Events.Where(e => e.EventType == "state_changed").Subscribe(async e => await HandleZigbeeMotionSensorEvent(e));
         
         
         // Scheduler example, if needed:
         // scheduler.RunEvery(TimeSpan.FromSeconds(29), UpdateCatLastPilledAtTextbox);
     }
     
-    private async Task HandleZigbeeEvent(Event e)
+    private async Task HandleZigbeeMotionSensorEvent(Event e)
     {
         if (e.DataElement is null) return;
      
         var stringedEventValue = e.DataElement.ToString();
         
         if (stringedEventValue is null) return;
+
+        var jsonEventString = e.DataElement.Value.ToString();
         
-        _logger.Warning("");
-        _logger.Warning("FROM EVENT TESTING CATCH-ALL LOGGER:{NewLine}", Environment.NewLine); 
-        _logger.Warning("e.DataElement.Value.ToString(): {ValueRaw}", e.DataElement.Value.ToString());
-        _logger.Warning("");
+        if (jsonEventString.Contains("device_class") &&
+            jsonEventString.Contains("motion"))
+        {
+            _logger.Error("");
+            _logger.Error("MOTION EVENT SEEN - FROM EVENT TESTING CATCH-ALL LOGGER:{NewLine}", Environment.NewLine); 
+            _logger.Error("e.DataElement.Value.ToString(): {ValueRaw}", e.DataElement.Value.ToString());
+            _logger.Error("");    
+        }
+        
+        // Filtering for actual device: (Find way to do this that's not hard-coding the id, so if it changes, we're notified)
+        // if (jsonEventString.Contains("binary_sensor.den_nightlight_motion_in_office_by_office_door_motion")
     }
 }
