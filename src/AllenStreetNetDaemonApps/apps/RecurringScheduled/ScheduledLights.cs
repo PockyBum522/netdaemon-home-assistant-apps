@@ -121,6 +121,8 @@ public class ScheduledLights
         _entities.Light.KitchenUnderCabinetLightsGroup.TurnOn();
         
         _entities.Light.NightlightInGuestBathroomByWindow.TurnOn();
+        
+        _entities.Switch.FrontYardRoofChristmasLights.TurnOn();
 
         _logger.Debug("Lights set for sunset");
     }
@@ -138,6 +140,8 @@ public class ScheduledLights
         _entities.Switch.PlantGrowLightsInFoyerByMasterBedroom.TurnOn();
         
         _entities.Light.NightlightInGuestBathroomByWindow.TurnOn();
+        
+        _entities.Switch.FrontYardRoofChristmasLights.TurnOff();
         
         _logger.Debug("Lights set for morning");
     }
